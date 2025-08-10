@@ -170,6 +170,10 @@ class SandboxAgent:
 
     def run(self, instruction):
 
+        # Clear previous messages for new tasks
+        if any(word in instruction.lower() for word in ['new task', 'forget', 'stop', 'close']):
+            self.messages = []  # Clear history
+
         self.messages.append(Message(f"OBJECTIVE: {instruction}"))
         logger.log(f"USER: {instruction}", print=False)
 

@@ -1,4 +1,74 @@
+navigate to open-computer-use directory
+.\venv\Scripts\activate
+
+# to get to label studio
+docker run -it -p 8082:8080 -v "C:\DockerData\labelstudio\mydata:/label-studio/data" heartexlabs/label-studio:latest
+http://localhost:8082/
+
+# to resolve the security warning of running an older pyTorch 
+pip uninstall torch torchvision torchaudio -y
+pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu126
+
+set SHOWUI_URL=http://localhost:5000
+
+poetry run start --prompt "open a web browser and search for the current weather in San Francisco"
+
+Since I'm using Label Studio to annotate data, run this command with docker running:
+
+docker run -it -p 8082:8080 -v "C:\DockerData\labelstudio\mydata:/label-studio/data" heartexlabs/label-studio:latest
+
+<!-- make sure label studio model > connection -->
+http://host.docker.internal:9090
+
+Labeling interface:
+<View>
+  <Image name="image" value="$image" zoom="true"/>
+  <RectangleLabels name="label" toName="image">
+    <!-- Desktop Icons -->
+    <Label value="Icon_Trash" background="#FFB6C1"/>
+    <Label value="Icon_FileSystem" background="#87CEFA"/>
+    <Label value="Icon_Home" background="#98FB98"/>
+    
+    <!-- Taskbar Icons -->
+    <Label value="Icon_ShowDesktop" background="#FFD700"/>
+    <Label value="Icon_Terminal" background="#FFA07A"/>
+    <Label value="Icon_FileManager" background="#DDA0DD"/>
+    <Label value="Icon_WebBrowser" background="#F0E68C"/>
+    <Label value="Icon_AppFinder" background="#ADD8E6"/>
+    
+    <!-- System Tray -->
+    <Label value="Icon_Audio" background="#FFE4B5"/>
+    <Label value="Icon_Battery" background="#D3D3D3"/>
+    <Label value="Icon_Notifications" background="#F5DEB3"/>
+    <Label value="Text_DateTime" background="#B0C4DE"/>
+    <Label value="Button_CurrentUser" background="#FFDAB9"/>
+    
+    <!-- Menus -->
+    <Label value="Menu_Applications" background="#E6E6FA"/>
+    <Label value="Menu_Settings" background="#FFF0F5"/>
+    
+    <!-- UI Elements -->
+    <Label value="Window" background="#F5F5DC"/>
+    <Label value="Window_TitleBar" background="#FFE4E1"/>
+    <Label value="Taskbar" background="#E0FFFF"/>
+  </RectangleLabels>
+</View>
+
+
+
+
+# create the directory outside of the OneDrive
+mkdir C:\Users\hkfch\Documents\labelstudio
+cd C:\Users\hkfch\Documents\labelstudio
+docker run -p 8082:8080 -v %cd%/mydata:/label-studio/data heartexlabs/label-studio:latest label-studio start
+
+backend url: http://host.docker.internal:9090
+
+
+
 # Open Computer Use
+https://github.com/e2b-dev/open-computer-use
+
 
 A secure cloud Linux computer powered by [E2B Desktop Sandbox](https://github.com/e2b-dev/desktop/) and controlled by open-source LLMs.
 

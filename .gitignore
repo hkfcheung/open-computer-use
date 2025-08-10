@@ -10,3 +10,47 @@ __pycache__/
 
 # Agent output files
 /output
+output/
+*.mp4
+*.ts
+log.html
+
+# Screenshots and images from agent runs
+screenshot_*.png
+location_*.png
+image_*.png
+error_screenshot_*.png
+
+# Temporary directories
+tmp/
+temp/
+*.tmp
+tmpl*/
+tmp*/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Virtual environments (if used)
+venv/
+.venv/
+env/
+.env/ 
+# Backup files 
+*copy.py 
+*copy*.py 
+manual_venv/ 
+*.ipynb 
+ 
+# Model directories 
+GroundingDINO/ 
+ShowUI/ 
